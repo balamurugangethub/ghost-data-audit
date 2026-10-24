@@ -1,0 +1,7 @@
+# Core (offline, deterministic run)
+pypdf>=4.0
+# Optional: Anthropic provider for the model layer (Gemini needs no package)
+# anthropic>=0.40
+# Tests
+pytest>=8.0
+duckdb>=1.0

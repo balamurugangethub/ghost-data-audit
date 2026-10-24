@@ -1,0 +1,19 @@
+{
+  "_comment": "Tunable reasoning parameters. Values were measured on the public samples and the activity stream; see docs/DESIGN.md for how each was derived.",
+  "episode_days": 1,
+  "batch_windows_minutes": {
+    "account_deletion": [-82, -38],
+    "policy_action": [-36, -2],
+    "follow_up": [20, 135],
+    "named_target": 20
+  },
+  "residue_seconds": {
+    "policy_action_slots": [[40, 41], [10, 11], [39, 40], [9, 10]],
+    "follow_up": [21, 22, 51, 52]
+  },
+  "model": {
+    "gemini": ["gemini-flash-latest", "gemini-flash-lite-latest"],
+    "anthropic": "claude-opus-5-5",
+    "intent_batch_size": 60
+  }
+}

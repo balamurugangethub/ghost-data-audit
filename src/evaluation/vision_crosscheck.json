@@ -1,0 +1,103 @@
+[
+ {
+  "file": "evidence/images/account_admin_console_20260926.png",
+  "result": "disagree_kept_reviewed",
+  "model_only": [
+   [
+    "account_5762",
+    [
+     "user_11"
+    ],
+    null,
+    true
+   ]
+  ],
+  "reviewed_only": [
+   [
+    "account_5762",
+    [
+     "+81 90 7610 2507",
+     "haruka.s1838@zoho.com",
+     "user_11"
+    ],
+    null,
+    true
+   ]
+  ]
+ },
+ {
+  "file": "evidence/images/search_index_inspector_20260901.png",
+  "result": "agree",
+  "records": 2
+ },
+ {
+  "file": "evidence/images/connector_management_console_20260807.png",
+  "result": "agree",
+  "records": 2
+ },
+ {
+  "file": "evidence/images/analytics_profile_view_20260713.png",
+  "result": "agree",
+  "records": 1
+ },
+ {
+  "file": "evidence/images/customer_export_console_20260618.png",
+  "result": "agree",
+  "records": 4
+ },
+ {
+  "file": "evidence/images/support_ticket_console_20260524.png",
+  "result": "disagree_kept_reviewed",
+  "model_only": [
+   [
+    "support_1034",
+    [],
+    null,
+    true
+   ]
+  ],
+  "reviewed_only": [
+   [
+    "support_1034",
+    [
+     "kagyeman8947@fastmail.com"
+    ],
+    null,
+    true
+   ]
+  ]
+ },
+ {
+  "file": "evidence/images/backup_restore_console_20260429.png",
+  "result": "agree",
+  "records": 4
+ },
+ {
+  "file": "evidence/images/security_audit_explorer_20260905.png",
+  "result": "agree",
+  "records": 6
+ },
+ {
+  "file": "evidence/images/deleted_account_reference_20260310.png",
+  "result": "agree",
+  "records": 1
+ },
+ {
+  "file": "evidence/images/object_storage_browser_20260213.png",
+  "result": "disagree_kept_reviewed",
+  "model_only": [],
+  "reviewed_only": [
+   [
+    "object_19",
+    [],
+    null,
+    true
+   ]
+  ]
+ },
+ {
+  "file": "evidence/images/marketing_profile_console.png",
+  "result": "agree",
+  "records": 1
+ }
+]

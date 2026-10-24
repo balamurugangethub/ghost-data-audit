@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r src/requirements.txt
+      - name: Fetch public challenge dataset
+        run: python scripts/get_dataset.py
+      - name: Run the audit (offline, deterministic)
+        run: python src/main.py --no-llm
+      - name: Contract validation
+        run: python src/evaluation/validate_output.py
+      - name: Data-quality checks
+        run: python src/quality.py
+      - name: Unit, regression and scenario tests
+        run: python -m pytest src/tests -q
+      - name: Build the DuckDB warehouse and run analytics
+        run: python src/warehouse.py
