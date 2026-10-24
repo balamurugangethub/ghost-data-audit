@@ -12,53 +12,49 @@ formats, rebuilds every system's state at a point in time, and audits 518 deleti
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SRC["📥 94 evidence files"]
-        direction TB
+        direction LR
         S1[("SQL snapshots<br/>primary + replicas")]
         S2["JSON exports<br/>& bundles"]
         S3["Logs<br/>8 formats"]
+        S6["Activity stream<br/>(claims)"]
         S4["PDFs"]
         S5["Screenshots"]
-        S6["Activity stream<br/>(claims)"]
     end
 
     subgraph ING["⚙️ Ingest & normalize"]
-        direction TB
+        direction LR
         P1["SQLite replay<br/>replica-aware"]
         P2["Tolerant log parser<br/>trace-id joins"]
         P3["LLM transcription<br/>Gemini, cross-checked"]
-        OBS[("2,921 observations<br/>what · where · when · proof")]
     end
 
+    OBS[("2,921 observations<br/>what · where · when · proof")]
+
+    E0{"Deletion<br/>requested?"}
+
     subgraph ENG["🧠 Audit engine"]
-        direction TB
-        E0{"Deletion<br/>requested?"}
-        E1["Identity<br/>current + past identifiers"]
-        E2["Linkage<br/>keys · lineage · event batches"]
-        E3["State at audit time<br/>claims ignored"]
-        E4["Policy<br/>delete · redact · anonymize · retain"]
-        E5["Planner<br/>findings → fixes → checks"]
+        direction LR
+        E1["Identity<br/>current + past IDs"] --> E2["Linkage<br/>keys · lineage · batches"] --> E3["State at<br/>audit time"] --> E4["Policy<br/>delete · redact · retain"] --> E5["Planner<br/>findings → fixes → checks"]
     end
 
     subgraph OUT["📤 Outputs"]
-        direction TB
+        direction LR
         O1["Verdict + evidence<br/>output.csv"]
         O2[("DuckDB warehouse<br/>7 SQL analyses")]
-        O3["Data-quality<br/>19 checks"]
-        O4["Dashboard &<br/>--explain"]
+        O3["Data quality<br/>19 checks"]
+        O4["Dashboard<br/>& --explain"]
     end
 
     S1 & S2 --> P1
     S3 & S6 --> P2
     S4 & S5 --> P3
-    P1 & P2 & P3 --> OBS
-    OBS --> E0
-    E0 -- yes --> E1 --> E2 --> E3 --> E4 --> E5
+    P1 & P2 & P3 --> OBS --> E0
+    E0 -- yes --> ENG
     E0 -- no --> O1
-    E5 --> O1
+    ENG --> O1
     OBS --> O2
-    O1 --> O2 & O3 & O4
 ```
 
 ![How it works](docs/img/architecture.png)
