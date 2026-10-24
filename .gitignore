@@ -11,3 +11,4 @@ src/evaluation/data_quality.md
 __pycache__/
 .pytest_cache/
 .env
+docs/visuals/
